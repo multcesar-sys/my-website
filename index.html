@@ -22,7 +22,7 @@
     align-items: center; justify-content: center;
     text-align: center;
     padding: 60px 20px;
-    background: #0d0d14 url("bg.gif") center/cover no-repeat;
+    background: #0d0d14 url("https://i.imgflip.com/gdwhg.gif") center/cover no-repeat;
     overflow: hidden;
   }
   #hero::before {
@@ -181,6 +181,11 @@
     section { padding: 40px 16px; }
     .modal { padding: 20px; }
   }
+
+  nav a.active {
+  background: #8b5cf6;
+  color: white;
+}
 </style>
 </head>
 <body>
@@ -321,15 +326,32 @@
     overlay.classList.remove('active');
   });
 
-  // Закрытие по клику на фон
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) overlay.classList.remove('active');
   });
 
-  // Закрытие по Escape
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') overlay.classList.remove('active');
   });
+
+  // Подсветка активного пункта меню при прокрутке
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, {
+    rootMargin: '-40% 0px -55% 0px' // срабатывает, когда блок в средней части экрана
+  });
+
+  sections.forEach(section => observer.observe(section));
 </script>
 
 </body>
