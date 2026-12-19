@@ -1,12 +1,248 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой первый сайт</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Капсула Еда — еда будущего</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #1a1a2e;
+    background: #f7f8fc;
+    line-height: 1.6;
+  }
+  /* Навигация */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  nav ul {
+    display: flex; justify-content: center; gap: 8px;
+    list-style: none; flex-wrap: wrap;
+    padding: 12px;
+  }
+  nav a {
+    text-decoration: none; color: #1a1a2e;
+    padding: 8px 16px; border-radius: 20px;
+    font-weight: 600; transition: background .2s;
+  }
+  nav a:hover { background: #e8e6ff; }
+
+  /* Секции */
+  section { padding: 60px 20px; max-width: 1000px; margin: 0 auto; }
+  h1 { font-size: 2.2rem; margin-bottom: 16px; }
+  h2 { font-size: 1.6rem; margin-bottom: 20px; color: #4a3aff; }
+  p { margin-bottom: 14px; }
+
+  /* Hero */
+  #hero {
+    background: linear-gradient(135deg, #4a3aff, #a855f7);
+    color: white; max-width: 100%; text-align: center;
+    padding: 80px 20px;
+  }
+  #hero h1 { font-size: 2.6rem; }
+  .btn {
+    display: inline-block; margin-top: 20px;
+    padding: 14px 32px; border-radius: 30px;
+    background: white; color: #4a3aff;
+    text-decoration: none; font-weight: 700;
+    transition: transform .2s;
+  }
+  .btn:hover { transform: scale(1.05); }
+
+  /* Оригинальное фото */
+  .orig-photo {
+    width: 100%; max-width: 500px; border-radius: 16px;
+    display: block; margin: 20px auto;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  }
+
+  /* Галерея */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .gallery-item {
+    background: white; border-radius: 16px;
+    overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transition: transform .2s;
+  }
+  .gallery-item:hover { transform: translateY(-4px); }
+  .gallery-item svg { width: 100%; height: 160px; display: block; }
+  .gallery-item p { padding: 12px; text-align: center; font-size: .9rem; margin: 0; }
+
+  /* Форма */
+  form {
+    display: flex; flex-direction: column; gap: 12px;
+    max-width: 500px; margin: 0 auto;
+  }
+  input, textarea {
+    padding: 12px 16px; border: 2px solid #e0e0e8;
+    border-radius: 12px; font-size: 1rem;
+    font-family: inherit; outline: none;
+    transition: border-color .2s;
+  }
+  input:focus, textarea:focus { border-color: #4a3aff; }
+  textarea { min-height: 110px; resize: vertical; }
+  button {
+    padding: 14px; border: none; border-radius: 12px;
+    background: #4a3aff; color: white;
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    transition: background .2s;
+  }
+  button:hover { background: #3628d6; }
+  .error { color: #d93025; font-size: .85rem; display: none; }
+  .success { color: #1e8e3e; font-size: .9rem; display: none; margin-top: 8px; }
+
+  /* Футер */
+  footer {
+    background: #1a1a2e; color: #c8c8d4;
+    padding: 40px 20px; text-align: center;
+  }
+  footer a { color: #a855f7; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .socials {
+    display: flex; justify-content: center; gap: 16px;
+    margin: 16px 0;
+  }
+  .socials a {
+    display: inline-flex; width: 40px; height: 40px;
+    align-items: center; justify-content: center;
+    background: #2a2a44; border-radius: 50%;
+    transition: background .2s;
+  }
+  .socials a:hover { background: #4a3aff; }
+  .socials svg { width: 20px; height: 20px; fill: white; }
+  .contact-line { margin: 6px 0; }
+
+  /* Мобильная адаптация */
+  @media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+    #hero h1 { font-size: 2rem; }
+    nav ul { gap: 4px; padding: 8px; }
+    nav a { padding: 6px 10px; font-size: .9rem; }
+    section { padding: 40px 16px; }
+  }
+</style>
 </head>
 <body>
-    <h1>Привет, GitHub Pages!</h1>
-    <p>Это мой первый сайт, размещённый на GitHub.</p>
+
+<nav>
+  <ul>
+    <li><a href="#hero">Главная</a></li>
+    <li><a href="#about">О проекте</a></li>
+    <li><a href="#gallery">Галерея</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <h1>Капсула Еда</h1>
+  <p>Еда будущего уже в вашей микроволновке: кладёшь капсулу — получаешь готовое блюдо за 60 секунд.</p>
+  <a href="#about" class="btn">Узнать больше</a>
+</section>
+
+<section id="about">
+  <h2>О проекте</h2>
+  <p>«Капсула Еда» — это стартап, который переосмысливает понятие быстрого питания. Мы создаём герметичные капсулы с полностью готовым блюдом, которое разогревается в обычной микроволновке за одну минуту. Внутри — натуральные ингредиенты, никаких консервантов: технология вакуумной пастеризации сохраняет вкус и пользу до полугода.</p>
+  <p>Наша миссия — сделать здоровую еду доступной там, где нет времени готовить: в офисе, в поезде, в общежитии. Каждая капсула — это полноценный приём пищи с белками, углеводами и овощами, а не просто перекус.</p>
+  <p>Мы верим, что через десять лет капсулы заменят доставку еды так же, как когда-то доставка заменила походы в магазин.</p>
+
+  <!-- Оригинальное фото: положите свой файл photo.jpg рядом с index.html -->
+  <img src="photo.jpg" alt="Оригинальное фото: капсула с едой" class="orig-photo"
+       onerror="this.style.display='none'">
+</section>
+
+<section id="gallery">
+  <h2>Галерея</h2>
+  <div class="gallery">
+    <div class="gallery-item">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="120" fill="#4a3aff"/>
+        <circle cx="100" cy="60" r="30" fill="#a855f7"/>
+        <rect x="92" y="48" width="16" height="24" rx="4" fill="white"/>
+      </svg>
+      <p>Капсула «Борщ»</p>
+    </div>
+    <div class="gallery-item">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="120" fill="#a855f7"/>
+        <circle cx="100" cy="60" r="30" fill="#4a3aff"/>
+        <rect x="92" y="48" width="16" height="24" rx="4" fill="white"/>
+      </svg>
+      <p>Капсула «Паста»</p>
+    </div>
+    <div class="gallery-item">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="120" fill="#4a3aff"/>
+        <circle cx="100" cy="60" r="30" fill="#a855f7"/>
+        <rect x="92" y="48" width="16" height="24" rx="4" fill="white"/>
+      </svg>
+      <p>Капсула «Карри»</p>
+    </div>
+    <div class="gallery-item">
+      <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="120" fill="#a855f7"/>
+        <circle cx="100" cy="60" r="30" fill="#4a3aff"/>
+        <rect x="92" y="48" width="16" height="24" rx="4" fill="white"/>
+      </svg>
+      <p>Капсула «Овсянка»</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>Контакты</h2>
+  <form id="contactForm" novalidate>
+    <input type="text" id="name" placeholder="Имя" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <textarea id="message" placeholder="Сообщение" required></textarea>
+    <span class="error" id="emailError">Введите корректный email (должен содержать @)</span>
+    <button type="submit">Отправить</button>
+    <span class="success" id="successMsg">Спасибо! Мы свяжемся с вами.</span>
+  </form>
+</section>
+
+<footer>
+  <p>© 2026 Капсула Еда. Все права защищены.</p>
+  <div class="socials">
+    <a href="https://t.me" aria-label="Telegram" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M9.04 16.94l-.38 4.06c.54 0 .78-.23 1.06-.5l2.55-2.43 5.29 3.86c.97.53 1.66.25 1.9-.9l3.44-16.06c.31-1.44-.52-2-1.07-1.84L1.7 10.06c-1.4.54-1.38 1.32-.24 1.67l5.5 1.71L19.8 6.3c.58-.38 1.1-.17.67.21"/></svg>
+    </a>
+    <a href="https://vk.com" aria-label="VK" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12.8 17.2c-6.1 0-9.6-4.2-9.7-11.2h3c.1 5.1 2.4 7.3 4.2 7.7V6h2.9v4.4c1.8-.2 3.6-2.2 4.2-4.4h2.9c-.5 2.7-2.4 4.7-3.8 5.5 1.4.7 3.5 2.4 4.3 5.7h-3.2c-.6-1.9-2.3-3.4-4.4-3.6v3.6h-.4z"/></svg>
+    </a>
+  </div>
+  <p class="contact-line">Телефон: <a href="tel:+79991234567">+7 (999) 123-45-67</a></p>
+  <p class="contact-line">Email: <a href="mailto:hello@capsule-food.ru">hello@capsule-food.ru</a></p>
+</footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const emailInput = document.getElementById('email');
+  const emailError = document.getElementById('emailError');
+  const successMsg = document.getElementById('successMsg');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    // Простая валидация: наличие @ и точки после неё
+    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if (!isValid) {
+      emailError.style.display = 'block';
+      successMsg.style.display = 'none';
+      return;
+    }
+    emailError.style.display = 'none';
+    successMsg.style.display = 'block';
+    form.reset();
+  });
+</script>
+
 </body>
 </html>
